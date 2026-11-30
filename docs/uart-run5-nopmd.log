@@ -1,0 +1,25 @@
+[ 44.083766] Preparing to run next stage at 0x10100000000...
+[ 44.090667] USB0: shutdown
+[ 44.097540] USB1: shutdown
+[ 44.104409] USB2: shutdown
+[ 44.117069] MMU: shutting down...
+[ 44.117099] MMU: shutdown successful, clearing caches
+[ 44.117235] Vectoring to next stage...
+
+bmn04 ane-add t6001 payload
+anec size=16896 td_size=504 td_count=1 tsk_size=504 krn_size=16384
+pmgr chain:
+  pmgr 0x001e8 word 0x0f0000ff
+  pmgr 0x00268 word 0x0f0003ff
+  pmgr 0x002c8 word 0x000003ff
+  pmgr 0x0c000 word 0x000003ff
+  pmgr 0x0c008 word 0x000003ff
+  pmgr 0x0c010 word 0x000003ff
+  pmgr 0x0c018 word 0x000003ff
+  pmgr 0x0c020 word 0x000003ff
+  pmgr 0x0c028 word 0x000003ff
+darts: 3x sid0 ttbr+tcr+enable+invalidate
+tm: TQ_EN |= 0x1000; prty table; irq en
+enqueue q4: bar0=0x00011000 bar1=0x00011200 size1=0x007d0000 btsp=0x00010000 nid1=0x00004001
+pushed
+dart fault on dart0 addr 0x0000000000010000 status 0x80000002; abort
