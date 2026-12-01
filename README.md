@@ -42,9 +42,19 @@ Then follow `docs/run-card.md`: start the serial catcher, recycle the target int
 
 ## What is next
 
-- Print the payload sha at boot so every capture self-identifies.
-- More programs than the 64-lane add.
-- Generalize the workspace map: the microcode workspace root slot is hard-coded for this layout today.
+- Print the payload sha at boot so every capture self-identifies. Built in the
+  v6 and v7 payloads; not yet run on silicon, so the next capture is still
+  tied to the push-time checksum.
+- More programs than the 64-lane add. The matvec program is built (v7, with
+  its contract in `docs/BMN-02-matvec-CONTRACT.md`), and it found the
+  generation boundary: the matvec program exists only in the H14 format (the
+  ANE generation of the M2 and M6), while this payload's engine runs the H13
+  generation, proven by the add program. The H14 program on an H13 engine is
+  a plumbing diagnostic, not a pass candidate; a pass-capable matvec needs an
+  H13-target matvec compiled.
+- Generalize the workspace map: the microcode workspace root slot is hard-coded
+  for this layout today. The v6 and v7 payloads derive the root slots from the
+  workspace region itself; the silicon proof waits for the next run.
 
 ## Related projects
 
