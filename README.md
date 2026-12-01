@@ -45,16 +45,21 @@ Then follow `docs/run-card.md`: start the serial catcher, recycle the target int
 - Print the payload sha at boot so every capture self-identifies. Built in the
   v6 and v7 payloads; not yet run on silicon, so the next capture is still
   tied to the push-time checksum.
-- More programs than the 64-lane add. The matvec program is built (v7, with
-  its contract in `docs/BMN-02-matvec-CONTRACT.md`), and it found the
-  generation boundary: the matvec program exists only in the H14 format (the
-  ANE generation of the M2 and M6), while this payload's engine runs the H13
-  generation, proven by the add program. The H14 program on an H13 engine is
-  a plumbing diagnostic, not a pass candidate; a pass-capable matvec needs an
-  H13-target matvec compiled.
+- More programs than the 64-lane add. The fp16 matvec program is built (v8,
+  with its contract in `docs/BMN-02-v8-H13-matvec-CONTRACT.md`): an H13 program
+  compiled by mil-hwxc --target H13 and already device-proven on this die
+  (mil-hwx-compiler receipts/2026-10-13-h13-matvec-k512-m1max, 512 of 512
+  output lanes in band, padding zero). Its program bytes and manifests are in
+  `docs/h13-matvec-fixture/`. The v7 payload carries the H14-format matvec and
+  found the generation boundary along the way: the H14 program exists only for
+  the ANE generation of the M2 and M6, while this payload's engine runs the
+  H13 generation, proven by the add program.
 - Generalize the workspace map: the microcode workspace root slot is hard-coded
   for this layout today. The v6 and v7 payloads derive the root slots from the
   workspace region itself; the silicon proof waits for the next run.
+- Run the matvec payload: v8 is built and staged, and it needs no ESP write at
+  all (the program and its weights live in the blob in RAM). The band check is
+  the compiler's own host-side gate, so a pass is re-checkable offline.
 
 ## Related projects
 
